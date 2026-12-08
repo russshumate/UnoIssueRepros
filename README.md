@@ -54,6 +54,7 @@ Reactive 7.3.6). Two need a person: a drag (5) and a look at the taskbar (6). Ev
 | 6 | `IsShownInSwitchers` not implemented: hidden windows still show in the taskbar and Alt+Tab | Check the taskbar (analyzer: Uno0001 not implemented) | Close windows instead of parking them |
 | 7 | `TextDecorations="Underline"` renders nothing on Skia desktop | Reproduced by pixel comparison; Strikethrough is missing too | Border with a bottom edge bound to Foreground |
 | 23 | `ClearValue` on a Foreground set by a Style `{ThemeResource}` re-resolves it against the application theme, not the element's ([unoplatform/uno#25313](https://github.com/unoplatform/uno/issues/25313)) | Reproduced | Swap Styles instead of set + clear; never `ClearValue` a theme-bound Foreground in a `RequestedTheme` subtree |
+| 24 | A bound `TextBox` in an `ItemsRepeater` row throws "Cannot run layout in the middle of a collection change" when a measure-dirty panel `Children.Clear()`s the repeater; regression in Uno 7.0 ([unoplatform/uno#27430](https://github.com/unoplatform/uno/issues/27430)). **Standalone project on Uno.Sdk 7.0.5:** [Standalone/Issue24](Standalone/Issue24) | Reproduced on 7.0.5; not on 6.7.30 | Pin the row as each TextBox's local `DataContext` |
 
 ### Behaviours that surprised us (docs or guidance)
 

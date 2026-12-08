@@ -1,0 +1,34 @@
+﻿<Page x:Class="TextBoxRepeaterUnload.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="using:TextBoxRepeaterUnload"
+      Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+  <StackPanel x:Name="Root" Padding="24" Spacing="12">
+    <TextBlock Text="ItemsRepeater of TextBoxes bound to Text. Remove the repeater from the tree (the ContentControl's Content is set to null, so it unloads)." TextWrapping="Wrap" />
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <Button x:Name="RemoveButton" Content="Remove repeater" Click="Remove_Click" />
+      <Button x:Name="AddButton" Content="Add it back" Click="Add_Click" />
+      <Button x:Name="ClearInLoadedButton" Content="Clear() from a Loaded handler" Click="ClearInLoaded_Click" />
+      <Button x:Name="ClearButton" Content="Panel.Children.Clear()" Click="Clear_Click" />
+      <Button x:Name="ReplaceButton" Content="Replace ItemsSource" Click="Replace_Click" />
+      <Button x:Name="MoveButton" Content="Move repeater to another host" Click="Move_Click" />
+    </StackPanel>
+    <TextBlock x:Name="Status" Text="Errors logged: 0" />
+
+    <Grid x:Name="HostPanel">
+    <ContentControl x:Name="HostControl" HorizontalContentAlignment="Stretch">
+      <Border x:Name="Host" BorderBrush="Gray" BorderThickness="1" Padding="8">
+      <ItemsRepeater x:Name="Repeater">
+        <ItemsRepeater.ItemTemplate>
+          <DataTemplate x:DataType="local:Item">
+            <TextBox Text="{Binding Name}" />
+          </DataTemplate>
+        </ItemsRepeater.ItemTemplate>
+      </ItemsRepeater>
+    </Border>
+    </ContentControl>
+    </Grid>
+    <ContentControl x:Name="OtherHost" HorizontalContentAlignment="Stretch" />
+  </StackPanel>
+</Page>

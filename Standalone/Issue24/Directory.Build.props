@@ -1,0 +1,3 @@
+<Project>
+  <!-- Standalone: do not inherit the repo root (Uno 6.7, central package management). -->
+</Project>
